@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Trip notes",
+    "conversation_id": "12345678-1234-1234-1234-123456789abc",
+    "gizmo_id": null,
+    "create_time": 1784376000,
+    "update_time": 1784376600,
+    "current_node": "last",
+    "mapping": {
+      "root": { "parent": null, "message": null },
+      "first": {
+        "parent": "root",
+        "message": {
+          "id": "message-a",
+          "author": { "role": "user" },
+          "create_time": 1784376000,
+          "content": { "parts": ["PRIVATE FIXTURE CONTENT"] }
+        }
+      },
+      "last": {
+        "parent": "first",
+        "message": { "id": "message-b", "author": { "role": "assistant" }, "create_time": 1784376600 }
+      },
+      "branch": {
+        "parent": "first",
+        "message": { "id": "message-d", "author": { "role": "assistant" }, "create_time": 1784376650 }
+      },
+      "hidden": {
+        "parent": "first",
+        "message": {
+          "id": "message-hidden", "author": { "role": "assistant" }, "create_time": 1784376610,
+          "metadata": { "is_visually_hidden_from_conversation": true }
+        }
+      }
+    }
+  }
+]

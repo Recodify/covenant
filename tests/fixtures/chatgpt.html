@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="light">
+<head><meta charset="utf-8"><title>ChatGPT fixture</title></head>
+<body>
+<header id="page-header" style="display:flex;gap:12px;pointer-events:none"><button id="native-model" style="pointer-events:auto">ChatGPT</button></header>
+<nav aria-label="Chat history">
+  <a href="/c/12345678-1234-1234-1234-123456789abc">Trip notes</a>
+  <a href="/g/g-p-0123456789abcdef0123456789abcdef-travel/project">Travel</a>
+  <a href="/g/g-p-0123456789abcdef0123456789abcdef-travel/c/23456789-1234-1234-1234-123456789abc">Rail options</a>
+</nav>
+<main>
+  <article data-testid="conversation-turn-1">
+    <div data-message-id="message-a" data-message-author-role="user">Which trains run to Paris?</div>
+  </article>
+  <article data-testid="conversation-turn-2">
+    <div data-message-id="message-b" data-message-author-role="assistant" data-message-created-at="2026-07-18T12:10:00Z">
+      <p>Published in <time datetime="1999-01-01">1999</time>.</p>
+      <a href="/g/g-p-02468ace0123456702468ace01234567/project">Link in message content</a>
+    </div>
+  </article>
+  <article data-testid="conversation-turn-3">
+    <div data-message-id="message-c" data-message-author-role="assistant">
+      <time datetime="2001-01-01">2001</time>
+    </div>
+  </article>
+</main>
+<button id="spa">Open lazily rendered chat</button>
+<script>
+  document.querySelector('#spa').addEventListener('click', () => {
+    const href = '/c/3456789a-1234-1234-1234-123456789abc';
+    history.pushState({}, '', href);
+    setTimeout(() => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = 'Lazy history chat';
+      document.querySelector('nav').append(link);
+      document.querySelector('main').replaceChildren();
+      document.querySelector('#page-header')?.replaceWith(document.createElement('div'));
+    }, 50);
+  });
+</script>
+</body>
+</html>

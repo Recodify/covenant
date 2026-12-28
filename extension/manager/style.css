@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fcfdfa, #1b1e1b);
+  --panel: light-dark(#f2f5ef, #222722);
+  --text: light-dark(#212b24, #eaf0e9);
+  --subtle: light-dark(#4e6054, #aebcaf);
+  --line: light-dark(#d9e2d8, #3a483e);
+  --accent: light-dark(#285843, #b1d9be);
+  --accent-text: light-dark(#fff, #193627);
+  --selected: light-dark(#e4eee5, #2b3d31);
+  --warning: light-dark(#882f21, #ffb5a7);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); color: var(--text); min-height: 100dvh; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 21px; letter-spacing: -.035em; font-weight: 650; }
+h2 { font-size: 14px; letter-spacing: -.01em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, input:not([type="checkbox"], [type="file"]), select, textarea {
+  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 6px 9px; min-width: 0;
+}
+input[type="checkbox"] { accent-color: var(--accent); inline-size: 15px; block-size: 15px; margin: 0; }
+button { cursor: pointer; white-space: nowrap; }
+button:disabled { cursor: default; opacity: .48; }
+button:hover:not(:disabled) { background: var(--selected); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button.primary:hover:not(:disabled) { filter: brightness(1.08); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.top { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); }
+.top p { color: var(--subtle); margin-top: 2px; }
+#close { padding: 0 8px; line-height: 1.35; font-size: 23px; }
+.actions, .filters, .conversation-toolbar, .bulk { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.notice { margin: 10px 20px 0; padding: 7px 10px; background: var(--selected); border-radius: 6px; }
+.notice[data-error="true"] { color: var(--warning); }
+.profiles { margin: min(9vh, 70px) auto; padding: 0 18px; max-width: 470px; }
+.profiles p, .tools p { color: var(--subtle); margin: 5px 0 12px; }
+.profile-list { display: grid; gap: 7px; margin-bottom: 13px; }
+.profile-list button { text-align: start; white-space: normal; }
+#create-profile input { flex: 1; }
+.file-option { display: grid; gap: 4px; margin-top: 13px; }
+input[type="file"] { max-inline-size: 100%; }
+.tools { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; padding: 13px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.tools h2 { margin-bottom: 8px; }
+.tools details { margin-top: 10px; }
+.tools dl { display: grid; grid-template-columns: 1fr auto; gap: 3px; margin: 5px 0; }
+.tools dd { margin: 0; }
+.tools fieldset { padding: 4px 6px 6px; margin: 7px 0 0; border: 1px solid var(--line); border-radius: 6px; }
+.choices { display: flex; flex-wrap: wrap; gap: 4px 9px; }
+.check { display: inline-flex; align-items: center; gap: 6px; }
+#show-times { margin-block: 7px; }
+.workspace-grid { display: grid; grid-template-columns: minmax(155px, 210px) minmax(0, 1fr); min-height: 65vh; }
+.folders { background: var(--panel); border-inline-end: 1px solid var(--line); padding: 12px 10px; }
+.folder-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+.folder-head button { padding: 0 7px; font-size: 17px; }
+#folder-tree { display: grid; gap: 2px; max-height: 40vh; overflow: auto; padding: 3px; }
+#folder-tree h3 { font-size: 11px; color: var(--subtle); margin: 9px 0 3px; overflow-wrap: anywhere; }
+.folder-entry { border-color: transparent; text-align: start; padding: 4px 6px; white-space: normal; overflow-wrap: anywhere; }
+.folder-entry[aria-current="true"], .folder-entry[data-drop="true"] { background: var(--selected); border-color: var(--accent); }
+.folder-form { margin-top: 12px; }
+.stack { display: grid; gap: 7px; }
+.stack label { display: grid; gap: 3px; }
+.conversation-area { min-width: 0; padding: 12px; }
+.conversation-toolbar { justify-content: space-between; }
+#search { flex: 1; min-width: 150px; }
+.filters { margin: 8px 0; }
+.filters select { max-width: min(210px, 100%); }
+.bulk { padding: 7px; margin-bottom: 8px; background: var(--selected); border-radius: 6px; }
+#selection-count { font-weight: 600; }
+#bulk-value input, #bulk-value select, #bulk-value textarea { max-width: 250px; }
+#bulk-value textarea { vertical-align: middle; }
+.table-wrap { overflow: auto; max-height: 61dvh; border: 1px solid var(--line); border-radius: 7px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; white-space: nowrap; }
+th, td { padding: 5px 8px; text-align: start; border-bottom: 1px solid var(--line); }
+th { position: sticky; z-index: 1; top: 0; background: var(--panel); }
+th button { background: transparent; border-color: transparent; padding: 2px 4px; }
+td:first-child, th:first-child { width: 34px; }
+td[data-column="title"] a { font-weight: 620; white-space: normal; display: inline-block; min-width: 118px; max-width: 320px; overflow-wrap: anywhere; }
+td[data-column="summary"], td[data-column="tags"], td[data-column="folder"] { white-space: normal; min-width: 110px; max-width: 280px; overflow-wrap: anywhere; }
+td[data-unknown="true"] { color: var(--subtle); }
+td button.star { padding: 0 6px; font-size: 17px; border-color: transparent; background: transparent; }
+tr[data-selected="true"] td { background: var(--selected); }
+tr:last-child td { border-bottom: 0; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 9px; color: var(--subtle); }
+.empty { padding: 19px; color: var(--subtle); border: 1px dashed var(--line); border-radius: 7px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 740px) {
+  .top { padding: 11px 12px; flex-wrap: wrap; }
+  .tools { grid-template-columns: 1fr; gap: 12px; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .folders { border-inline-end: none; border-bottom: 1px solid var(--line); }
+  #folder-tree { max-height: 22vh; }
+}

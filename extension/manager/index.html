@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Conversation organiser</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="manager.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Conversation organiser</h1>
+      <p id="profile-name" hidden></p>
+    </div>
+    <div class="actions">
+      <button id="preferences" type="button" aria-controls="tools" aria-expanded="false" hidden>Settings</button>
+      <button id="switch" type="button" hidden>Switch profile</button>
+      <button id="close" type="button" aria-label="Close organiser" title="Close organiser">×</button>
+    </div>
+  </header>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <main id="profiles" class="profiles">
+    <h2>Choose a local profile</h2>
+    <p>Use a separate profile for each ChatGPT account and workspace.</p>
+    <p id="timestamp-hint" hidden>Timestamp data is unavailable for this chat. To add it, choose a profile and use <strong>Settings → Import ChatGPT metadata</strong>.</p>
+    <div id="profile-list" class="profile-list"></div>
+    <form id="create-profile" class="actions">
+      <label for="profile-input" class="sr-only">New profile name</label>
+      <input id="profile-input" required maxlength="80" placeholder="Profile name">
+      <button class="primary">Create profile</button>
+    </form>
+    <label class="file-option">Restore organiser backup <input id="restore" type="file" accept=".json,application/json"></label>
+  </main>
+  <main id="workspace" hidden>
+    <div id="tools" class="tools" hidden>
+      <section>
+        <h2>Display</h2>
+        <label>Timestamp format <select id="time-mode"><option value="local">Absolute · local time</option><option value="iso">Absolute · UTC (ISO)</option><option value="relative">Relative</option></select></label>
+        <label class="check"><input id="show-times" type="checkbox"> Show message timestamps for this profile’s chats</label>
+        <fieldset><legend>Columns</legend><div id="columns" class="choices"></div></fieldset>
+      </section>
+      <section>
+        <h2>Lifecycle states</h2>
+        <form id="state-form" class="stack">
+          <label>State <select id="edit-state"></select></label>
+          <label>Name <input id="state-name" required maxlength="80"></label>
+          <div class="actions"><button id="save-state">Save state</button><button id="delete-state" type="button">Delete state</button></div>
+        </form>
+      </section>
+      <section>
+        <h2>Portability</h2>
+        <button id="backup" type="button">Download organiser backup</button>
+        <p>Choose ChatGPT conversations JSON to read titles, message identifiers, timestamps and branch structure on this device.</p>
+        <label class="file-option">Import ChatGPT metadata <input id="enrich" type="file" accept=".json,application/json" multiple></label>
+        <details>
+          <summary>Integration diagnostics</summary>
+          <dl id="diagnostics"></dl>
+        </details>
+      </section>
+    </div>
+    <div class="workspace-grid">
+      <aside class="folders" aria-label="Virtual folders">
+        <div class="folder-head"><h2>Folders</h2><button id="new-folder" type="button" aria-label="New folder" title="New folder">+</button></div>
+        <nav id="folder-tree" aria-label="Filter by folder"></nav>
+        <form id="folder-form" class="stack folder-form" hidden>
+          <label>Name <input id="folder-name" required maxlength="80"></label>
+          <label>Project <select id="folder-project"></select></label>
+          <label>Parent <select id="folder-parent"></select></label>
+          <button id="save-folder">Create folder</button>
+          <div class="actions">
+            <button id="up-folder" type="button" aria-label="Move folder up">↑</button>
+            <button id="down-folder" type="button" aria-label="Move folder down">↓</button>
+            <button id="delete-folder" type="button">Delete</button>
+          </div>
+        </form>
+      </aside>
+      <section class="conversation-area" aria-label="Conversations">
+        <div class="conversation-toolbar">
+          <input id="search" type="search" aria-label="Search conversations" placeholder="Search conversations">
+          <button id="capture" class="primary" type="button">Add visible chats</button>
+        </div>
+        <div class="filters">
+          <select id="project-filter" aria-label="Filter by Project"></select>
+          <select id="state-filter" aria-label="Filter by state"></select>
+          <select id="tag-filter" aria-label="Filter by tag"></select>
+          <select id="star-filter" aria-label="Filter by starred status"><option value="">Any star status</option><option value="yes">Starred</option><option value="no">Unstarred</option></select>
+        </div>
+        <form id="bulk" class="bulk" hidden>
+          <span id="selection-count"></span>
+          <button id="clear-selection" type="button">Clear</button>
+          <select id="bulk-action" aria-label="Metadata operation">
+            <option value="">Edit metadata…</option><option value="star">Star</option><option value="unstar">Unstar</option>
+            <option value="state">Set state</option><option value="folder">Move to folder</option>
+            <option value="addTags">Add tags</option><option value="removeTags">Remove tags</option><option value="summary">Edit summary</option>
+          </select>
+          <div id="bulk-value"></div>
+          <button id="apply-bulk" class="primary" disabled>Apply</button>
+        </form>
+        <p id="empty" class="empty" hidden></p>
+        <div class="table-wrap" id="table-wrap">
+          <table id="table" aria-label="Conversations"></table>
+        </div>
+        <footer class="pager">
+          <span id="range" aria-live="polite"></span>
+          <div class="actions"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

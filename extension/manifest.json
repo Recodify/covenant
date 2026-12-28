@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Organiser",
+  "version": "0.1.3",
+  "description": "Organise native ChatGPT conversations using local profiles, folders, tags and states.",
+  "action": {
+    "default_title": "Organise ChatGPT conversations"
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "chatgpt.js",
+        "lib/format.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
